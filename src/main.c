@@ -26,12 +26,13 @@
 #include "kernel_land.h"
 #include "kernel_exploit.h"
 #include "rebootex.h"
+#include "libinfinity.h"
 
-PSP_MODULE_INFO("Chronoswitch", 0, 7, 65);
+PSP_MODULE_INFO("Chronoswitch", 0, 7, 70);
 PSP_MAIN_THREAD_ATTR(PSP_THREAD_ATTR_VFPU);
 PSP_HEAP_SIZE_KB(3 << 10);
 
-#define DOWNGRADER_VER    ("7.6.5")
+#define DOWNGRADER_VER    ("7.7.0")
 
 
 typedef struct __attribute__((packed))

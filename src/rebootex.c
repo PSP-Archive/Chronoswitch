@@ -30,7 +30,7 @@ int (* sceBootLfatOpen)(char *path) = NULL;
 int (* sceBootLfatRead)(void *data, int size) = NULL;
 int (* sceBootLfatClose)(void) = NULL;
 
-u32 (* sceKernelCheckPspConfig)(void *btcnf_data, u32 size, int flag) = NULL;
+int (* _sceKernelCheckPspConfig)(void *btcnf_data, int size, int flag) = NULL; // avoid conflicting header in updated pspsdk
 
 int (* DecryptExecutable)(void *buffer, int size, int *outsize) = NULL;
 int (* VerifySigncheck)(void *buffer, int size) = NULL;
@@ -170,13 +170,13 @@ int InsertModuleBtcnf(char *new_mod, char *before_mod, BtcnfHeader *header, int 
 	return -1;
 }
 
-u32 sceKernelCheckPspConfigPatched(void *btcnf_data, u32 size, int flag)
+u32 sceKernelCheckPspConfigPatched(void *btcnf_data, int size, int flag)
 {
 	/* cast our variables and declare */
 	BtcnfHeader *header = (BtcnfHeader *)btcnf_data;
 	
 	/* decrypt the btcnf so we have the decrypted version */
-	int nsize = sceKernelCheckPspConfig(btcnf_data, size, flag);
+	int nsize = _sceKernelCheckPspConfig(btcnf_data, size, flag);
 	
 	/* check the signature is valid */
 	if (header->signature == 0x0F803001)
@@ -341,7 +341,7 @@ int RebootEntryPatched(void *reboot_param, void *exec_param, u32 api, u32 initia
 				MAKE_CALL(0x88602800, sceBootLfatClosePatched);
 				
 				/* link our function pointers */
-				sceKernelCheckPspConfig = (void *)0x8860588C;
+				_sceKernelCheckPspConfig = (void *)0x8860588C;
 				
 				/* patch the pspbtcnf.bin decryption */
 				MAKE_CALL(0x88607348, sceKernelCheckPspConfigPatched);
@@ -383,7 +383,7 @@ int RebootEntryPatched(void *reboot_param, void *exec_param, u32 api, u32 initia
 				MAKE_CALL(0x886028D0, sceBootLfatClosePatched);	
 				
 				/* link our function pointers */
-				sceKernelCheckPspConfig = (void *)0x8860595C;
+				_sceKernelCheckPspConfig = (void *)0x8860595C;
 				
 				/* patch the pspbtcnf.bin decryption */
 				MAKE_CALL(0x88607438, sceKernelCheckPspConfigPatched);
@@ -434,7 +434,7 @@ int RebootEntryPatched(void *reboot_param, void *exec_param, u32 api, u32 initia
 				MAKE_CALL(0x88602800, sceBootLfatClosePatched);
 				
 				/* link our function pointers */
-				sceKernelCheckPspConfig = (void *)0x8860588C;
+				_sceKernelCheckPspConfig = (void *)0x8860588C;
 				
 				/* patch the pspbtcnf.bin decryption */
 				MAKE_CALL(0x88607348, sceKernelCheckPspConfigPatched);
@@ -476,7 +476,7 @@ int RebootEntryPatched(void *reboot_param, void *exec_param, u32 api, u32 initia
 				MAKE_CALL(0x886028D0, sceBootLfatClosePatched);	
 				
 				/* link our function pointers */
-				sceKernelCheckPspConfig = (void *)0x8860595C;
+				_sceKernelCheckPspConfig = (void *)0x8860595C;
 				
 				/* patch the pspbtcnf.bin decryption */
 				MAKE_CALL(0x88607438, sceKernelCheckPspConfigPatched);
@@ -526,7 +526,7 @@ int RebootEntryPatched(void *reboot_param, void *exec_param, u32 api, u32 initia
 				MAKE_CALL(0x88602804, sceBootLfatClosePatched);
 				
 				/* link our function pointers */
-				sceKernelCheckPspConfig = (void *)0x8860569C;
+				_sceKernelCheckPspConfig = (void *)0x8860569C;
 				
 				/* patch the pspbtcnf.bin decryption */
 				MAKE_CALL(0x8860711C, sceKernelCheckPspConfigPatched);
@@ -568,7 +568,7 @@ int RebootEntryPatched(void *reboot_param, void *exec_param, u32 api, u32 initia
 				MAKE_CALL(0x886028D4, sceBootLfatClosePatched);	
 				
 				/* link our function pointers */
-				sceKernelCheckPspConfig = (void *)0x8860576C;
+				_sceKernelCheckPspConfig = (void *)0x8860576C;
 				
 				/* patch the pspbtcnf.bin decryption */
 				MAKE_CALL(0x886071EC, sceKernelCheckPspConfigPatched);
@@ -617,7 +617,7 @@ int RebootEntryPatched(void *reboot_param, void *exec_param, u32 api, u32 initia
 				MAKE_CALL(0x88602804, sceBootLfatClosePatched);
 				
 				/* link our function pointers */
-				sceKernelCheckPspConfig = (void *)0x8860569C;
+				_sceKernelCheckPspConfig = (void *)0x8860569C;
 				
 				/* patch the pspbtcnf.bin decryption */
 				MAKE_CALL(0x8860711C, sceKernelCheckPspConfigPatched);
@@ -659,7 +659,7 @@ int RebootEntryPatched(void *reboot_param, void *exec_param, u32 api, u32 initia
 				MAKE_CALL(0x886028D4, sceBootLfatClosePatched);	
 				
 				/* link our function pointers */
-				sceKernelCheckPspConfig = (void *)0x8860576C;
+				_sceKernelCheckPspConfig = (void *)0x8860576C;
 				
 				/* patch the pspbtcnf.bin decryption */
 				MAKE_CALL(0x886071EC, sceKernelCheckPspConfigPatched);
@@ -715,7 +715,7 @@ int RebootEntryPatched(void *reboot_param, void *exec_param, u32 api, u32 initia
 				MAKE_CALL(0x88602860, sceBootLfatClosePatched);
 				
 				/* link our function pointers */
-				sceKernelCheckPspConfig = (void *)0x8860574C;
+				_sceKernelCheckPspConfig = (void *)0x8860574C;
 				
 				/* patch the pspbtcnf.bin decryption */
 				MAKE_CALL(0x886070F8, sceKernelCheckPspConfigPatched);
@@ -764,7 +764,7 @@ int RebootEntryPatched(void *reboot_param, void *exec_param, u32 api, u32 initia
 				MAKE_CALL(0x88602928, sceBootLfatClosePatched);	
 				
 				/* link our function pointers */
-				sceKernelCheckPspConfig = (void *)0x8860580C;
+				_sceKernelCheckPspConfig = (void *)0x8860580C;
 				
 				/* patch the pspbtcnf.bin decryption */
 				MAKE_CALL(0x886071B8, sceKernelCheckPspConfigPatched);

@@ -232,7 +232,7 @@ int sceUtilsBufferCopyWithRangePatched(void *dst, u32 dst_size, void *src, u32 s
 	return pspUtilsBufferCopyWithRange(dst, dst_size, src, src_size, cmd);
 }
 
-int (* sceLflashFatfmtStartFatfmtOriginal)(int argc, char *argv[]) = NULL;
+u32 (* sceLflashFatfmtStartFatfmtOriginal)(int argc, char *argv[]) = NULL;
 
 int sceLflashFatfmtStartFatfmtPatched(int argc, char *argv[])
 {
@@ -253,7 +253,7 @@ int OnModuleStart(SceModule *mod)
     else if (strcmp(mod->modname, "sceLflashFatfmtUpdater") == 0)
     {
         PatchSyscall(FindFunc("sceLflashFatfmtUpdater", "LflashFatfmt", 0xB7A424A4), sceLflashFatfmtStartFatfmtPatched);
-        sceLflashFatfmtStartFatfmtOriginal = FindFunc("sceLflashFatfmtUpdater", "LflashFatfmt", 0xB7A424A4);
+        sceLflashFatfmtStartFatfmtOriginal = (u32 (*)(int,  char **))FindFunc("sceLflashFatfmtUpdater", "LflashFatfmt", 0xB7A424A4);
         ClearCaches();
     }
 	
